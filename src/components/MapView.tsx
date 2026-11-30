@@ -309,7 +309,11 @@ export default function MapView() {
                             <Marker key={location.id} position={location.position} onClick={() => handleLocationSelect(location)} />
                         ))}
                         {selectedLocation && (
-                            <InfoWindow position={selectedLocation.position} onCloseClick={handleLocationClose}>
+                            <InfoWindow
+                                position={selectedLocation.position}
+                                options={{ pixelOffset: new google.maps.Size(0, -45) }}
+                                onCloseClick={handleLocationClose}
+                            >
                                 <div>
                                     <LocationInfoWindow location={selectedLocation} />
                                     {distances[selectedLocation.id] && (
