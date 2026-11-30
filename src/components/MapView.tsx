@@ -1,10 +1,14 @@
 'use client';
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useLoadScript, GoogleMap, Marker, InfoWindow } from "@react-google-maps/api"
 import { Location, Filters } from './types'
 import { PLACE_TYPES, DIETARY_OPTIONS, BUILDINGS, BUILDING_COORDINATES } from './constants'
 import FilterDropdown from './FilterDropdown'
 import LocationInfoWindow from './LocationInfoWindow'
+
+const DEFAULT_MAP_CENTER = { lat: 43.6629, lng: -79.3957 }
+const DEFAULT_MAP_ZOOM = 15
+const SELECTED_LOCATION_ZOOM = 17
 
 // Calculate distance between two coordinates in meters
 const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -54,6 +58,7 @@ export default function MapView() {
     const [map, setMap] = useState<google.maps.Map | null>(null)
     const [distances, setDistances] = useState<Record<number, string>>({})
     const [userLocation, setUserLocation] = useState<{ lat: number, lng: number } | null>(null)
+    const previousMapView = useRef<{ center: { lat: number, lng: number }, zoom: number } | null>(null)
 
     const filteredLocations = useMemo(() =>
         locations.filter(location => {
@@ -213,11 +218,38 @@ export default function MapView() {
 
     const toggleDropdown = (dropdown: string) => setOpenDropdown(openDropdown === dropdown ? null : dropdown)
 
-    const handleLocationClick = (location: Location) => {
-        setSelectedLocation(location)
+    const handleLocationSelect = (location: Location) => {
         if (map) {
+            if (!selectedLocation) {
+                const center = map.getCenter()
+                const zoom = map.getZoom()
+                if (center && zoom !== undefined) {
+                    previousMapView.current = {
+                        center: { lat: center.lat(), lng: center.lng() },
+                        zoom
+                    }
+                }
+            }
             map.panTo(location.position)
-            map.setZoom(17)
+            map.setZoom(SELECTED_LOCATION_ZOOM)
+        }
+        setSelectedLocation(location)
+    }
+
+    const handleLocationClose = () => {
+        setSelectedLocation(null)
+
+        const viewToRestore = previousMapView.current
+        previousMapView.current = null
+
+        if (!map) return
+
+        if (viewToRestore) {
+            map.panTo(viewToRestore.center)
+            map.setZoom(viewToRestore.zoom)
+        } else {
+            map.panTo(userLocation || DEFAULT_MAP_CENTER)
+            map.setZoom(DEFAULT_MAP_ZOOM)
         }
     }
 
@@ -251,8 +283,9 @@ export default function MapView() {
                 <div className="flex-1">
                     <GoogleMap
                         mapContainerStyle={{ width: "100%", height: "600px" }}
-                        center={userLocation || { lat: 43.6629, lng: -79.3957 }}
-                        zoom={15}
+                        center={userLocation || DEFAULT_MAP_CENTER}
+                        zoom={DEFAULT_MAP_ZOOM}
+                        options={{ clickableIcons: false }}
                         onLoad={(map) => setMap(map)}
                     >
                         {/* Show User Location Marker */}
@@ -273,10 +306,10 @@ export default function MapView() {
                         )}
 
                         {filteredLocations.map((location) => (
-                            <Marker key={location.id} position={location.position} onClick={() => setSelectedLocation(location)} />
+                            <Marker key={location.id} position={location.position} onClick={() => handleLocationSelect(location)} />
                         ))}
                         {selectedLocation && (
-                            <InfoWindow position={selectedLocation.position} onCloseClick={() => setSelectedLocation(null)}>
+                            <InfoWindow position={selectedLocation.position} onCloseClick={handleLocationClose}>
                                 <div>
                                     <LocationInfoWindow location={selectedLocation} />
                                     {distances[selectedLocation.id] && (
@@ -297,7 +330,7 @@ export default function MapView() {
                     {locations.map((location) => (
                         <div key={location.id}>
                             <button
-                                onClick={() => handleLocationClick(location)}
+                                onClick={() => handleLocationSelect(location)}
                                 className="text-left hover:text-blue-600 cursor-pointer w-full"
                             >
                                 {/* dangerouslySetInnerHTML forces React to render special characters like &#8217; properly */}
@@ -318,7 +351,7 @@ export default function MapView() {
                                     </span>
                                 ) : (
                                     <button
-                                        onClick={() => handleLocationClick(location)}
+                                        onClick={() => handleLocationSelect(location)}
                                         className="text-[10px] font-medium text-gray-500 bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full whitespace-nowrap border border-gray-200 transition-colors cursor-pointer"
                                     >
                                         📍 Click for walk time
