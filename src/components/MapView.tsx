@@ -8,7 +8,7 @@ import LocationInfoWindow from './LocationInfoWindow'
 
 const DEFAULT_MAP_CENTER = { lat: 43.6629, lng: -79.3957 }
 const DEFAULT_MAP_ZOOM = 15
-const SELECTED_LOCATION_ZOOM = 17
+const SELECTED_LOCATION_ZOOM = DEFAULT_MAP_ZOOM + 2 / 3
 
 // Calculate distance between two coordinates in meters
 const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -230,8 +230,8 @@ export default function MapView() {
                     }
                 }
             }
-            map.panTo(location.position)
             map.setZoom(SELECTED_LOCATION_ZOOM)
+            map.panTo(location.position)
         }
         setSelectedLocation(location)
     }
@@ -311,7 +311,10 @@ export default function MapView() {
                         {selectedLocation && (
                             <InfoWindow
                                 position={selectedLocation.position}
-                                options={{ pixelOffset: new google.maps.Size(0, -45) }}
+                                options={{
+                                    pixelOffset: new google.maps.Size(0, -45),
+                                    disableAutoPan: true
+                                }}
                                 onCloseClick={handleLocationClose}
                             >
                                 <div>
