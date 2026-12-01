@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLoadScript, GoogleMap, Marker, InfoWindow } from "@react-google-maps/api"
 import { Location, Filters } from './types'
 import { PLACE_TYPES, DIETARY_OPTIONS, BUILDINGS, BUILDING_COORDINATES } from './constants'
@@ -141,7 +141,7 @@ export default function MapView() {
         setSelectedLocation(location)
     }
 
-    const handleLocationClose = () => {
+    const handleLocationClose = useCallback(() => {
         setSelectedLocation(null)
 
         const viewToRestore = previousMapView.current
@@ -156,7 +156,13 @@ export default function MapView() {
             map.panTo(userLocation || DEFAULT_MAP_CENTER)
             map.setZoom(DEFAULT_MAP_ZOOM)
         }
-    }
+    }, [map, userLocation])
+
+    useEffect(() => {
+        if (selectedLocation && !filteredLocations.some(location => location.id === selectedLocation.id)) {
+            handleLocationClose()
+        }
+    }, [filteredLocations, handleLocationClose, selectedLocation])
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -233,14 +239,16 @@ export default function MapView() {
                     <div className="sticky top-0 z-10 flex items-center bg-white pb-3 mb-6">
                         <h2 className="flex h-9 shrink-0 items-center text-[26px] font-semibold leading-none text-black">All Locations</h2>
                         <div className="flex flex-1 justify-center">
-                            <div className="flex h-9 flex-col justify-center rounded-full border border-gray-200 bg-gray-100 px-2 text-center text-[10px] font-medium leading-tight text-gray-500">
+                            <div className="flex h-9 flex-col justify-center rounded-md border border-gray-200 bg-gray-100 px-2 text-center text-[10px] font-medium leading-tight text-gray-500">
                                 <span>Select a location</span>
                                 <span>to see more details</span>
                             </div>
                         </div>
                     </div>
                     <div className="divide-y divide-gray-200/70">
-                    {locations.map((location) => (
+                    {filteredLocations.length === 0 ? (
+                        <p className="py-4 text-sm text-gray-500">No locations match these filters.</p>
+                    ) : filteredLocations.map((location) => (
                         <div key={location.id} className="py-4 first:pt-0 last:pb-0">
                             <button
                                 onClick={() => handleLocationSelect(location)}
