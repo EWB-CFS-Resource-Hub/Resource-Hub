@@ -332,37 +332,35 @@ export default function MapView() {
 
                 {/* Location List - Scrollable sidebar */}
                 <div className="w-80 h-[600px] overflow-y-auto pl-6">
-                    <h2 className="text-2xl font-semibold mb-6 text-black sticky top-0 bg-white pb-3">All Locations</h2>
-                    <div className="space-y-6">
+                    <div className="sticky top-0 z-10 bg-white pb-3 mb-6 flex items-start gap-2">
+                        <h2 className="text-[22px] font-semibold leading-tight text-black">All Locations</h2>
+                        <div className="shrink-0 rounded-full border border-gray-200 bg-gray-100 px-2 py-1 text-center text-[10px] font-medium leading-tight text-gray-500">
+                            <span className="block">Select a location</span>
+                            <span className="block">to see details</span>
+                        </div>
+                    </div>
+                    <div className="divide-y divide-gray-200/70">
                     {locations.map((location) => (
-                        <div key={location.id}>
+                        <div key={location.id} className="py-4 first:pt-0 last:pb-0">
                             <button
                                 onClick={() => handleLocationSelect(location)}
                                 className="text-left hover:text-blue-600 cursor-pointer w-full"
                             >
                                 {/* dangerouslySetInnerHTML forces React to render special characters like &#8217; properly */}
-                                <h3 
-                                    className="text-lg font-semibold text-black"
-                                    dangerouslySetInnerHTML={{ __html: location.name }}
-                                />
+                                <h3 className="text-lg font-semibold text-black">
+                                    <span aria-hidden="true">📍 </span>
+                                    <span dangerouslySetInnerHTML={{ __html: location.name }} />
+                                </h3>
                             </button>
                             
                             {/* Changed to flex-col to stack the address and the button vertically */}
                             <div className="flex flex-col items-start mt-1 gap-2">
                                 <p className="text-gray-600 text-sm truncate w-full">{location.address}</p>
-                                
-                                {/* If we have the distance, show it. If not, show the button! */}
-                                {distances[location.id] ? (
+
+                                {distances[location.id] && (
                                     <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full whitespace-nowrap border border-blue-100">
                                         🚶 {distances[location.id]}
                                     </span>
-                                ) : (
-                                    <button
-                                        onClick={() => handleLocationSelect(location)}
-                                        className="text-[10px] font-medium text-gray-500 bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full whitespace-nowrap border border-gray-200 transition-colors cursor-pointer"
-                                    >
-                                        📍 Click for walk time
-                                    </button>
                                 )}
                             </div>
                         </div>
