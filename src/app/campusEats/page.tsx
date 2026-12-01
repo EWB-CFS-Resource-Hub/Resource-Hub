@@ -3,7 +3,7 @@ import MapView from "@/components/MapView";
 export default function CampusEats(){
     
     return (
-        <div className="pt-[4vh] min-h-[80vh] w-full flex justify-center">
+        <div className="pt-[4vh] pb-8 min-h-[80vh] w-full flex justify-center">
             <div className="flex w-[90%] md:w-[80%] flex-col items-center">
                 <p className="font-semibold text-[6vw] max-lg::text-[4vw] lg:text-[2.5vw]">
                   Food at UofT

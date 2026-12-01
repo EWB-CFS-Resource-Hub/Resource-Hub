@@ -235,7 +235,7 @@ export default function MapView() {
                 </div>
 
                 {/* Location List - Scrollable sidebar */}
-                <div className="w-80 h-[600px] overflow-y-auto">
+                <div className="w-80 h-[600px] overflow-y-auto pr-3">
                     <div className="sticky top-0 z-10 flex items-center bg-white pb-3 mb-6">
                         <h2 className="flex h-9 shrink-0 items-center text-[26px] font-semibold leading-none text-black">All Locations</h2>
                         <div className="flex flex-1 justify-center">
