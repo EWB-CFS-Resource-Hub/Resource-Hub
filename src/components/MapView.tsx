@@ -1,10 +1,14 @@
 'use client';
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLoadScript, GoogleMap, Marker, InfoWindow } from "@react-google-maps/api"
 import { Location, Filters } from './types'
 import { PLACE_TYPES, DIETARY_OPTIONS, BUILDINGS, BUILDING_COORDINATES } from './constants'
 import FilterDropdown from './FilterDropdown'
 import LocationInfoWindow from './LocationInfoWindow'
+
+const DEFAULT_MAP_CENTER = { lat: 43.6629, lng: -79.3957 }
+const DEFAULT_MAP_ZOOM = 15
+const SELECTED_LOCATION_ZOOM = DEFAULT_MAP_ZOOM + 2 / 3
 
 // Calculate distance between two coordinates in meters
 const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -52,8 +56,8 @@ export default function MapView() {
     })
     const [openDropdown, setOpenDropdown] = useState<string | null>(null)
     const [map, setMap] = useState<google.maps.Map | null>(null)
-    const [distances, setDistances] = useState<Record<number, string>>({})
     const [userLocation, setUserLocation] = useState<{ lat: number, lng: number } | null>(null)
+    const previousMapView = useRef<{ center: { lat: number, lng: number }, zoom: number } | null>(null)
 
     const filteredLocations = useMemo(() =>
         locations.filter(location => {
@@ -82,91 +86,17 @@ export default function MapView() {
         })
         }, [])
 
-    // Get User Location & Calculate Distances
+    // Get the user's location for the map center and user marker
     useEffect(() => {
         if (!isLoaded) return
-        if (locations.length === 0) return
-        // Helper to chunk an array into batches
-        const chunkArray = <T,>(arr: T[], size: number): T[][] => {
-            const chunks: T[][] = []
-            for (let i = 0; i < arr.length; i += size) {
-                chunks.push(arr.slice(i, i + size))
-            }
-            return chunks
-}
 
-        // 1. Get User Location
         if (navigator.geolocation) {
-            console.log("Requesting user location...")
             navigator.geolocation.getCurrentPosition(
                 (position) => {
-                    const userPos = {
+                    setUserLocation({
                         lat: position.coords.latitude,
                         lng: position.coords.longitude
-                    }
-                    console.log("User location found:", userPos)
-                    setUserLocation(userPos)
-
-                    // Check Cache
-                    const cachedData = sessionStorage.getItem('food-hub-distances')
-                    if (cachedData) {
-                        const { userPos: cachedPos, distances: cachedDistances } = JSON.parse(cachedData)
-                        const dist = calculateDistance(userPos.lat, userPos.lng, cachedPos.lat, cachedPos.lng)
-
-                        // If user moved less than 100 meters, use cache
-                        if (dist < 100) {
-                            console.log("Using cached distances (User moved < 100m)")
-                            setDistances(cachedDistances)
-                            return
-                        }
-                    }
-
-                    // 2. Calculate Distances in batches of 25
-                    console.log("Fetching new distances from API...")
-                    const service = new google.maps.DistanceMatrixService()
-                    const locationBatches = chunkArray(locations, 25)
-                    const newDistances: Record<number, string> = {}
-
-                    const processBatch = (batchIndex: number) => {
-                        if (batchIndex >= locationBatches.length) {
-                            // All batches done - save and set
-                            setDistances(newDistances)
-                            sessionStorage.setItem('food-hub-distances', JSON.stringify({
-                                userPos,
-                                distances: newDistances
-                            }))
-                            return
-                        }
-
-                        const batch = locationBatches[batchIndex]
-                        const batchStartIndex = batchIndex * 25
-
-                        service.getDistanceMatrix(
-                            {
-                                origins: [userPos],
-                                destinations: batch.map(loc => loc.position),
-                                travelMode: google.maps.TravelMode.WALKING,
-                            },
-                            (response, status) => {
-                                if (status === 'OK' && response) {
-                                    response.rows[0].elements.forEach((element, index) => {
-                                        if (element.status === 'OK') {
-                                            const locationIndex = batchStartIndex + index
-                                            newDistances[locations[locationIndex].id] = element.duration.text
-                                        }
-                                    })
-                                    // Process next batch after a small delay to avoid rate limiting
-                                    setTimeout(() => processBatch(batchIndex + 1), 200)
-                                } else {
-                                    console.error(`Distance Matrix batch ${batchIndex} failed:`, status)
-                                    // Still try next batch even if one fails
-                                    setTimeout(() => processBatch(batchIndex + 1), 200)
-                                }
-                            }
-                        )
-                    }
-
-                    processBatch(0)
+                    })
                 },
                 (error) => {
                     console.error("Geolocation error:", error)
@@ -175,7 +105,7 @@ export default function MapView() {
         } else {
             console.error("Geolocation not supported")
         }
-    }, [isLoaded, locations])
+    }, [isLoaded])
 
     // Pan to user location when found
     useEffect(() => {
@@ -183,26 +113,6 @@ export default function MapView() {
             map.panTo(userLocation)
         }
     }, [userLocation, map])
-    useEffect(() => {
-    if (userLocation && selectedLocation && !distances[selectedLocation.id]) {
-        const service = new google.maps.DistanceMatrixService()
-        service.getDistanceMatrix(
-            {
-                origins: [userLocation],
-                destinations: [selectedLocation.position],
-                travelMode: google.maps.TravelMode.WALKING,
-            },
-            (response, status) => {
-                if (status === 'OK' && response?.rows[0].elements[0].status === 'OK') {
-                    setDistances(prev => ({
-                        ...prev,
-                        [selectedLocation.id]: response.rows[0].elements[0].duration.text
-                    }))
-                }
-            }
-        )
-    }
-}, [userLocation, selectedLocation, distances])
 
     const toggleFilter = (category: keyof Filters, value: string | number) => {
         setFilters(prev => {
@@ -213,13 +123,46 @@ export default function MapView() {
 
     const toggleDropdown = (dropdown: string) => setOpenDropdown(openDropdown === dropdown ? null : dropdown)
 
-    const handleLocationClick = (location: Location) => {
-        setSelectedLocation(location)
+    const handleLocationSelect = (location: Location) => {
         if (map) {
+            if (!selectedLocation) {
+                const center = map.getCenter()
+                const zoom = map.getZoom()
+                if (center && zoom !== undefined) {
+                    previousMapView.current = {
+                        center: { lat: center.lat(), lng: center.lng() },
+                        zoom
+                    }
+                }
+            }
+            map.setZoom(SELECTED_LOCATION_ZOOM)
             map.panTo(location.position)
-            map.setZoom(17)
         }
+        setSelectedLocation(location)
     }
+
+    const handleLocationClose = useCallback(() => {
+        setSelectedLocation(null)
+
+        const viewToRestore = previousMapView.current
+        previousMapView.current = null
+
+        if (!map) return
+
+        if (viewToRestore) {
+            map.panTo(viewToRestore.center)
+            map.setZoom(viewToRestore.zoom)
+        } else {
+            map.panTo(userLocation || DEFAULT_MAP_CENTER)
+            map.setZoom(DEFAULT_MAP_ZOOM)
+        }
+    }, [map, userLocation])
+
+    useEffect(() => {
+        if (selectedLocation && !filteredLocations.some(location => location.id === selectedLocation.id)) {
+            handleLocationClose()
+        }
+    }, [filteredLocations, handleLocationClose, selectedLocation])
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -251,8 +194,9 @@ export default function MapView() {
                 <div className="flex-1">
                     <GoogleMap
                         mapContainerStyle={{ width: "100%", height: "600px" }}
-                        center={userLocation || { lat: 43.6629, lng: -79.3957 }}
-                        zoom={15}
+                        center={userLocation || DEFAULT_MAP_CENTER}
+                        zoom={DEFAULT_MAP_ZOOM}
+                        options={{ clickableIcons: false }}
                         onLoad={(map) => setMap(map)}
                     >
                         {/* Show User Location Marker */}
@@ -273,58 +217,50 @@ export default function MapView() {
                         )}
 
                         {filteredLocations.map((location) => (
-                            <Marker key={location.id} position={location.position} onClick={() => setSelectedLocation(location)} />
+                            <Marker key={location.id} position={location.position} onClick={() => handleLocationSelect(location)} />
                         ))}
                         {selectedLocation && (
-                            <InfoWindow position={selectedLocation.position} onCloseClick={() => setSelectedLocation(null)}>
-                                <div>
-                                    <LocationInfoWindow location={selectedLocation} />
-                                    {distances[selectedLocation.id] && (
-                                        <div className="mt-2 text-sm font-semibold text-blue-600">
-                                            🚶 {distances[selectedLocation.id]} walk
-                                        </div>
-                                    )}
-                                </div>
+                            <InfoWindow
+                                position={selectedLocation.position}
+                                options={{
+                                    pixelOffset: new google.maps.Size(0, -45),
+                                    disableAutoPan: true
+                                }}
+                                onCloseClick={handleLocationClose}
+                            >
+                                <LocationInfoWindow location={selectedLocation} />
                             </InfoWindow>
                         )}
                     </GoogleMap>
                 </div>
 
                 {/* Location List - Scrollable sidebar */}
-                <div className="w-80 h-[600px] overflow-y-auto pl-6">
-                    <h2 className="text-2xl font-semibold mb-6 text-black sticky top-0 bg-white pb-3">All Locations</h2>
-                    <div className="space-y-6">
-                    {locations.map((location) => (
-                        <div key={location.id}>
+                <div className="w-80 h-[600px] overflow-y-auto pr-3">
+                    <div className="sticky top-0 z-10 flex items-center bg-white pb-3 mb-6">
+                        <h2 className="flex h-9 shrink-0 items-center text-[26px] font-semibold leading-none text-black">All Locations</h2>
+                        <div className="flex flex-1 justify-center">
+                            <div className="flex h-9 flex-col justify-center rounded-md border border-gray-200 bg-gray-100 px-2 text-center text-[10px] font-medium leading-tight text-gray-500">
+                                <span>Select a location</span>
+                                <span>to see more details</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="divide-y divide-gray-200/70">
+                    {filteredLocations.length === 0 ? (
+                        <p className="py-4 text-sm text-gray-500">No locations match these filters.</p>
+                    ) : filteredLocations.map((location) => (
+                        <div key={location.id} className="py-4 first:pt-0 last:pb-0">
                             <button
-                                onClick={() => handleLocationClick(location)}
+                                onClick={() => handleLocationSelect(location)}
                                 className="text-left hover:text-blue-600 cursor-pointer w-full"
                             >
                                 {/* dangerouslySetInnerHTML forces React to render special characters like &#8217; properly */}
-                                <h3 
-                                    className="text-lg font-semibold text-black"
-                                    dangerouslySetInnerHTML={{ __html: location.name }}
-                                />
+                                <h3 className="text-lg font-semibold text-black">
+                                    <span aria-hidden="true">📍 </span>
+                                    <span dangerouslySetInnerHTML={{ __html: location.name }} />
+                                </h3>
                             </button>
-                            
-                            {/* Changed to flex-col to stack the address and the button vertically */}
-                            <div className="flex flex-col items-start mt-1 gap-2">
-                                <p className="text-gray-600 text-sm truncate w-full">{location.address}</p>
-                                
-                                {/* If we have the distance, show it. If not, show the button! */}
-                                {distances[location.id] ? (
-                                    <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full whitespace-nowrap border border-blue-100">
-                                        🚶 {distances[location.id]}
-                                    </span>
-                                ) : (
-                                    <button
-                                        onClick={() => handleLocationClick(location)}
-                                        className="text-[10px] font-medium text-gray-500 bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full whitespace-nowrap border border-gray-200 transition-colors cursor-pointer"
-                                    >
-                                        📍 Click for walk time
-                                    </button>
-                                )}
-                            </div>
+                            <p className="mt-1 text-gray-600 text-sm truncate w-full">{location.address}</p>
                         </div>
                     ))}
                     </div>
