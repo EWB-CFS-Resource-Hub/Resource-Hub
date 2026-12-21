@@ -10,14 +10,14 @@
       "Monday": "8:00 AM\u20136:00 PM",
       "Tuesday": "8:00 AM\u20136:00 PM",
       "Wednesday": "8:00 AM\u20136:00 PM",
-      "Thursday": "8:00 AM\u20136:00 PM",
-      "Friday": "8:00 AM\u20136:00 PM",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.334619"
+    "last_updated": "2026-12-21T21:29:24.123765"
   },
   {
     "id": 10985,
@@ -29,7 +29,7 @@
     "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.334721"
+    "last_updated": "2026-12-21T21:29:24.123901"
   },
   {
     "id": 3649,
@@ -41,7 +41,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the Hart House website",
     "url": "https://harthouse.ca/contact/hours#arbor-room",
-    "last_updated": "2026-12-20T17:37:35.334813"
+    "last_updated": "2026-12-21T21:29:24.124048"
   },
   {
     "id": 10066,
@@ -61,7 +61,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.335733"
+    "last_updated": "2026-12-21T21:29:24.125515"
   },
   {
     "id": 10046,
@@ -81,7 +81,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.336579"
+    "last_updated": "2026-12-21T21:29:24.127073"
   },
   {
     "id": 1274,
@@ -94,14 +94,14 @@
       "Monday": "10:00 AM\u20134:00 PM",
       "Tuesday": "10:00 AM\u20134:00 PM",
       "Wednesday": "10:00 AM\u20134:00 PM",
-      "Thursday": "10:00 AM\u20134:00 PM",
-      "Friday": "10:00 AM\u20134:00 PM",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.337492"
+    "last_updated": "2026-12-21T21:29:24.128317"
   },
   {
     "id": 3536,
@@ -113,7 +113,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the University College website",
     "url": "https://www.uc.utoronto.ca/students-current-students-food-cafe-reznikoff",
-    "last_updated": "2026-12-20T17:37:35.337572"
+    "last_updated": "2026-12-21T21:29:24.128444"
   },
   {
     "id": 660,
@@ -133,7 +133,7 @@
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/campus-one-dining-commons/",
-    "last_updated": "2026-12-20T17:37:35.338389"
+    "last_updated": "2026-12-21T21:29:24.129907"
   },
   {
     "id": 4302,
@@ -145,7 +145,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the St. Michael's website",
     "url": "https://stmikes.utoronto.ca/community/st-michaels-college-residence/residence-life-meal-plans",
-    "last_updated": "2026-12-20T17:37:35.338470"
+    "last_updated": "2026-12-21T21:29:24.130040"
   },
   {
     "id": 2279,
@@ -165,7 +165,7 @@
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/chestnut-dining-commons/",
-    "last_updated": "2026-12-20T17:37:35.339385"
+    "last_updated": "2026-12-21T21:29:24.131530"
   },
   {
     "id": 11038,
@@ -177,15 +177,15 @@
     "hours": {
       "Monday": "10:00 AM\u20136:00 PM",
       "Tuesday": "10:00 AM\u20136:00 PM",
-      "Wednesday": "10:00 AM\u20136:00 PM",
-      "Thursday": "10:00 AM\u20136:00 PM",
-      "Friday": "10:00 AM\u20136:00 PM",
+      "Wednesday": "Closed",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.340111"
+    "last_updated": "2026-12-21T21:29:24.132684"
   },
   {
     "id": 10051,
@@ -205,7 +205,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.340937"
+    "last_updated": "2026-12-21T21:29:24.134099"
   },
   {
     "id": 10054,
@@ -225,7 +225,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.341859"
+    "last_updated": "2026-12-21T21:29:24.135619"
   },
   {
     "id": 3533,
@@ -237,7 +237,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the Gallery Grill website",
     "url": "https://harthouse.ca/gallery-grill",
-    "last_updated": "2026-12-20T17:37:35.341937"
+    "last_updated": "2026-12-21T21:29:24.135759"
   },
   {
     "id": 3539,
@@ -249,7 +249,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the University College website",
     "url": "https://www.uc.utoronto.ca/students-current-students-food-howard-ferguson-dining-hall",
-    "last_updated": "2026-12-20T17:37:35.342009"
+    "last_updated": "2026-12-21T21:29:24.135875"
   },
   {
     "id": 4305,
@@ -261,7 +261,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and location details please visit the St. Michael's website",
     "url": "https://library.stmikes.utoronto.ca/using-the-library/hours/",
-    "last_updated": "2026-12-20T17:37:35.342077"
+    "last_updated": "2026-12-21T21:29:24.135990"
   },
   {
     "id": 11311,
@@ -281,7 +281,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.342799"
+    "last_updated": "2026-12-21T21:29:24.137271"
   },
   {
     "id": 10063,
@@ -301,7 +301,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.343618"
+    "last_updated": "2026-12-21T21:29:24.138601"
   },
   {
     "id": 6468,
@@ -310,18 +310,10 @@
     "lat": 43.66287,
     "lng": -79.398283,
     "type": "BUBBLE TEA",
-    "hours": {
-      "Monday": "11:00 AM\u20135:00 PM",
-      "Tuesday": "11:00 AM\u20135:00 PM",
-      "Wednesday": "11:00 AM\u20135:00 PM",
-      "Thursday": "11:00 AM\u20135:00 PM",
-      "Friday": "11:00 AM\u20135:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.344342"
+    "last_updated": "2026-12-21T21:29:24.138818"
   },
   {
     "id": 10069,
@@ -341,7 +333,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.345180"
+    "last_updated": "2026-12-21T21:29:24.140239"
   },
   {
     "id": 4308,
@@ -353,7 +345,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the St. Michael's website",
     "url": "https://stmikes.utoronto.ca/news/brennan-hall-puts-community-at-the-heart-of-st-mikes",
-    "last_updated": "2026-12-20T17:37:35.345274"
+    "last_updated": "2026-12-21T21:29:24.140368"
   },
   {
     "id": 10617,
@@ -363,17 +355,17 @@
     "lng": -79.393501,
     "type": "FOOD HALL",
     "hours": {
-      "Monday": "8:30 AM\u20136:00 PM",
-      "Tuesday": "8:30 AM\u20136:00 PM",
-      "Wednesday": "8:30 AM\u20136:00 PM",
-      "Thursday": "8:30 AM\u20136:00 PM",
-      "Friday": "8:30 AM\u20135:00 PM",
+      "Monday": "8:30 AM\u20134:00 PM",
+      "Tuesday": "8:30 AM\u20134:00 PM",
+      "Wednesday": "8:30 AM\u20132:00 PM",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/msb-food-hall/",
-    "last_updated": "2026-12-20T17:37:35.346122"
+    "last_updated": "2026-12-21T21:29:24.141616"
   },
   {
     "id": 10452,
@@ -385,7 +377,7 @@
     "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.346181"
+    "last_updated": "2026-12-21T21:29:24.141742"
   },
   {
     "id": 2282,
@@ -405,7 +397,7 @@
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/new-college-dining-commons/",
-    "last_updated": "2026-12-20T17:37:35.347003"
+    "last_updated": "2026-12-21T21:29:24.143338"
   },
   {
     "id": 11631,
@@ -425,7 +417,7 @@
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/oak-house-dining-commons/",
-    "last_updated": "2026-12-20T17:37:35.347969"
+    "last_updated": "2026-12-21T21:29:24.144770"
   },
   {
     "id": 10080,
@@ -445,7 +437,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.348798"
+    "last_updated": "2026-12-21T21:29:24.146320"
   },
   {
     "id": 10619,
@@ -455,17 +447,17 @@
     "lng": -79.39969,
     "type": "FOOD HALL",
     "hours": {
-      "Monday": "11:00 AM\u20136:00 PM",
-      "Tuesday": "11:00 AM\u20136:00 PM",
-      "Wednesday": "11:00 AM\u20136:00 PM",
-      "Thursday": "11:00 AM\u20136:00 PM",
-      "Friday": "11:00 AM\u20135:00 PM",
+      "Monday": "11:00 AM\u20135:00 PM",
+      "Tuesday": "11:00 AM\u20135:00 PM",
+      "Wednesday": "11:00 AM\u20132:00 PM",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/robarts-food-hall/",
-    "last_updated": "2026-12-20T17:37:35.349534"
+    "last_updated": "2026-12-21T21:29:24.147425"
   },
   {
     "id": 10060,
@@ -485,7 +477,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.350419"
+    "last_updated": "2026-12-21T21:29:24.148902"
   },
   {
     "id": 686,
@@ -494,18 +486,10 @@
     "lat": 43.66286,
     "lng": -79.401037,
     "type": "COFFEE, TEA, SNACKS",
-    "hours": {
-      "Monday": "8:00 AM\u20135:00 PM",
-      "Tuesday": "8:00 AM\u20135:00 PM",
-      "Wednesday": "8:00 AM\u20135:00 PM",
-      "Thursday": "8:00 AM\u20135:00 PM",
-      "Friday": "8:00 AM\u20131:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.351119"
+    "last_updated": "2026-12-21T21:29:24.149001"
   },
   {
     "id": 4980,
@@ -514,18 +498,10 @@
     "lat": 43.660735,
     "lng": -79.396612,
     "type": "COFFEE, TEA, BAKED GOODS, SNACKS",
-    "hours": {
-      "Monday": "8:00 AM\u20134:00 PM",
-      "Tuesday": "8:00 AM\u20134:00 PM",
-      "Wednesday": "8:00 AM\u20134:00 PM",
-      "Thursday": "8:00 AM\u20134:00 PM",
-      "Friday": "8:00 AM\u20131:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.351935"
+    "last_updated": "2026-12-21T21:29:24.149090"
   },
   {
     "id": 2212,
@@ -534,18 +510,10 @@
     "lat": 43.665339,
     "lng": -79.398383,
     "type": "Coffee, Tea, Baked goods, Snacks",
-    "hours": {
-      "Monday": "8:00 AM\u20135:00 PM",
-      "Tuesday": "8:00 AM\u20135:00 PM",
-      "Wednesday": "8:00 AM\u20135:00 PM",
-      "Thursday": "8:00 AM\u20135:00 PM",
-      "Friday": "8:00 AM\u20131:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.352677"
+    "last_updated": "2026-12-21T21:29:24.149181"
   },
   {
     "id": 2214,
@@ -555,17 +523,17 @@
     "lng": -79.398092,
     "type": "COFFEE, TEA, BAKED GOODS, SNACKS",
     "hours": {
-      "Monday": "8:00 AM\u20135:00 PM",
-      "Tuesday": "8:00 AM\u20135:00 PM",
-      "Wednesday": "8:00 AM\u20135:00 PM",
-      "Thursday": "8:00 AM\u20135:00 PM",
-      "Friday": "8:00 AM\u20132:00 PM",
+      "Monday": "8:00 AM\u20131:30 PM",
+      "Tuesday": "8:00 AM\u20131:30 PM",
+      "Wednesday": "Closed",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.353429"
+    "last_updated": "2026-12-21T21:29:24.150306"
   },
   {
     "id": 10621,
@@ -574,18 +542,10 @@
     "lat": 43.662732,
     "lng": -79.398806,
     "type": "FOOD HALL",
-    "hours": {
-      "Monday": "11:00 AM\u20135:00 PM",
-      "Tuesday": "11:00 AM\u20135:00 PM",
-      "Wednesday": "11:00 AM\u20135:00 PM",
-      "Thursday": "11:00 AM\u20135:00 PM",
-      "Friday": "11:00 AM\u20135:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "https://foodservices.utoronto.ca/sids-food-hall/",
-    "last_updated": "2026-12-20T17:37:35.354242"
+    "last_updated": "2026-12-21T21:29:24.150402"
   },
   {
     "id": 2221,
@@ -595,17 +555,17 @@
     "lng": -79.399004,
     "type": "COFFEE, TEA, BAKED GOODS, SNACKS",
     "hours": {
-      "Monday": "8:30 AM\u201311:00 PM",
-      "Tuesday": "8:30 AM\u201311:00 PM",
-      "Wednesday": "8:30 AM\u201311:00 PM",
-      "Thursday": "8:30 AM\u201311:00 PM",
-      "Friday": "8:30 AM\u201311:00 PM",
-      "Saturday": "10:00 AM\u20137:00 PM",
-      "Sunday": "10:00 AM\u20137:00 PM"
+      "Monday": "8:30 AM\u20137:00 PM",
+      "Tuesday": "8:30 AM\u20137:00 PM",
+      "Wednesday": "8:30 AM\u20135:00 PM",
+      "Thursday": "Closed",
+      "Friday": "Closed",
+      "Saturday": "Closed",
+      "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.355034"
+    "last_updated": "2026-12-21T21:29:24.151496"
   },
   {
     "id": 10077,
@@ -625,7 +585,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.356419"
+    "last_updated": "2026-12-21T21:29:24.152885"
   },
   {
     "id": 1264,
@@ -634,18 +594,10 @@
     "lat": 43.666118,
     "lng": -79.393794,
     "type": "Sandwiches, Salads, Baked Goods etc.",
-    "hours": {
-      "Monday": "8:00 AM\u20135:00 PM",
-      "Tuesday": "8:00 AM\u20135:00 PM",
-      "Wednesday": "8:00 AM\u20135:00 PM",
-      "Thursday": "8:00 AM\u20135:00 PM",
-      "Friday": "8:00 AM\u20135:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.357133"
+    "last_updated": "2026-12-21T21:29:24.152981"
   },
   {
     "id": 3853,
@@ -657,7 +609,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit the Trinity website",
     "url": "https://www.trinity.utoronto.ca/engage/dining-at-trinity/",
-    "last_updated": "2026-12-20T17:37:35.357209"
+    "last_updated": "2026-12-21T21:29:24.153095"
   },
   {
     "id": 2237,
@@ -667,17 +619,17 @@
     "lng": -79.398383,
     "type": "SOUPS, SANDWICHES, SNACKS, BAKED GOODS",
     "hours": {
-      "Monday": "7:30 AM\u20136:00 PM",
-      "Tuesday": "7:30 AM\u20136:00 PM",
-      "Wednesday": "7:30 AM\u20136:00 PM",
-      "Thursday": "7:30 AM\u20136:00 PM",
-      "Friday": "7:30 AM\u20136:00 PM",
+      "Monday": "8:00 AM\u20134:00 PM",
+      "Tuesday": "8:00 AM\u20134:00 PM",
+      "Wednesday": "Closed",
+      "Thursday": "Closed",
+      "Friday": "Closed",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.358073"
+    "last_updated": "2026-12-21T21:29:24.154121"
   },
   {
     "id": 4151,
@@ -689,7 +641,7 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours and meal plan details please visit The Faculty Club website.",
     "url": "https://www.facultyclub.utoronto.ca",
-    "last_updated": "2026-12-20T17:37:35.358133"
+    "last_updated": "2026-12-21T21:29:24.154187"
   },
   {
     "id": 10074,
@@ -709,7 +661,7 @@
     },
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.359052"
+    "last_updated": "2026-12-21T21:29:24.155643"
   },
   {
     "id": 9765,
@@ -718,18 +670,10 @@
     "lat": 43.660801,
     "lng": -79.393501,
     "type": "Coffee, Iced Drinks, Baked Goods",
-    "hours": {
-      "Monday": "8:30 AM\u20134:00 PM",
-      "Tuesday": "8:30 AM\u20134:00 PM",
-      "Wednesday": "8:30 AM\u20134:00 PM",
-      "Thursday": "8:30 AM\u20134:00 PM",
-      "Friday": "8:30 AM\u20134:00 PM",
-      "Saturday": "Closed",
-      "Sunday": "Closed"
-    },
+    "hours": null,
     "hours_message": "",
     "url": "",
-    "last_updated": "2026-12-20T17:37:35.359785"
+    "last_updated": "2026-12-21T21:29:24.155756"
   },
   {
     "id": 2239,
@@ -741,6 +685,6 @@
     "hours": null,
     "hours_message": "For up-to-date operating hours please visit the Wolfond Centre website",
     "url": "https://hillelontario.org/uoft/",
-    "last_updated": "2026-12-20T17:37:35.359862"
+    "last_updated": "2026-12-21T21:29:24.155882"
   }
 ]
